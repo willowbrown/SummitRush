@@ -27,6 +27,20 @@ The downloads are unsigned, so Windows SmartScreen may warn: choose **More info*
 | Jump | Space |
 | Pause / restart | Esc / R |
 
+### Xbox controller (Windows)
+
+| Action | Controller |
+| --- | --- |
+| Choose a run | D-pad, left stick or LB / RB |
+| Start | A or Menu |
+| Steer | Left stick or D-pad |
+| Tuck / brake | Right / left trigger, or stick up / down |
+| Jump | A |
+| Pause | Menu |
+| While paused | A or B resume, X restart, Y title screen |
+| Results | A race again, B or Menu title screen |
+| Quit (title screen) | View |
+
 Phones and tablets show buttons for the same actions. Touch play is easier: the skier helps steer towards
 the next gate (the arrows adjust the line), gates are wider, turning is calmer and the medal times are kinder.
 

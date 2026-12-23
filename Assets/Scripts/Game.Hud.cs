@@ -35,9 +35,9 @@ namespace SummitRush
                     {
                         Panel(new Rect(w / 2 - 230, h / 2 - 110, 460, 220));
                         Text(w / 2, h / 2 - 95, "PAUSED", 48, Color.white);
-                        Text(w / 2, h / 2 - 15, "Esc / Enter - resume", 24, Color.white);
-                        Text(w / 2, h / 2 + 22, "R - restart run", 24, Color.white);
-                        Text(w / 2, h / 2 + 59, "Q - back to menu", 24, Color.white);
+                        Text(w / 2, h / 2 - 15, "Esc / Enter / A - resume", 24, Color.white);
+                        Text(w / 2, h / 2 + 22, "R / X - restart run", 24, Color.white);
+                        Text(w / 2, h / 2 + 59, "Q / Y - back to menu", 24, Color.white);
                     }
                     break;
             }
@@ -70,8 +70,8 @@ namespace SummitRush
                 return;
             }
             Panel(new Rect(w / 2 - 560, h - 112, 1120, 92));
-            Text(w / 2, h - 104, "Press 1-3 or arrows to choose a run, Enter or Space to race", 24, Color.white);
-            Text(w / 2, h - 66, "A/D steer    W tuck    S brake    Space jump    Esc pause    R restart    (gamepad works too)", 19, new Color(0.8f, 0.88f, 1f));
+            Text(w / 2, h - 104, "Choose a run with 1-3, arrows or the D-pad. Enter, Space or A to race", 24, Color.white);
+            Text(w / 2, h - 66, "A/D steer   W tuck   S brake   Space jump   Esc pause     |     Xbox: stick steer   RT tuck   LT brake   A jump   Menu pause", 17, new Color(0.8f, 0.88f, 1f));
         }
 
         private void DrawRace(float w, float h)
@@ -110,7 +110,7 @@ namespace SummitRush
             Text(w / 2, box.y + 272, string.Format("Run time {0}    Penalty +{1:0.0}s    Air bonus -{2:0.0}s", Format(_clock), _penalty, _bonus), 19, Color.white);
             Text(w / 2, box.y + 306, string.Format("Gates {0}/{1}    Wipeouts {2}    Top speed {3:0} km/h", _passed, _course.Gates.Count, _skier.Crashes, _topSpeed * 3.6f), 19, Color.white);
             Text(w / 2, box.y + 340, string.Format("Gold {0}    Silver {1}    Bronze {2}", Format(c.Gold), Format(c.Silver), Format(c.Bronze)), 19, new Color(0.8f, 0.88f, 1f));
-            if (!_touchUi) Text(w / 2, box.y + 416, "R - race again      Enter - menu", 24, Color.white);
+            if (!_touchUi) Text(w / 2, box.y + 416, "R / A - race again      Enter / B - menu", 24, Color.white);
             else if (_finishedFor >= 0.8f)
             {
                 if (Tap(new Rect(w / 2 - 260, box.y + 390, 250, 72), "Race again")) StartRace();

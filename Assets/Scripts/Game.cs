@@ -80,6 +80,7 @@ namespace SummitRush
             }
             LoadCourse(0);
             StartSelfTestIfRequested();
+            StartPadTestIfRequested();
         }
 
         // Phones have far less graphics power: fewer pixels, shorter shadows, nearer trees.
@@ -185,7 +186,7 @@ namespace SummitRush
 
         private void HandleKeys()
         {
-            bool confirm = Input.GetKeyDown(KeyCode.Return) || Input.GetKeyDown(KeyCode.KeypadEnter) || Input.GetKeyDown(KeyCode.JoystickButton7);
+            bool confirm = Input.GetKeyDown(KeyCode.Return) || Input.GetKeyDown(KeyCode.KeypadEnter) || Input.GetKeyDown(KeyCode.JoystickButton7) || PadDown(PadMenu);
             bool back = Input.GetKeyDown(KeyCode.Escape);
 
             switch (_state)
@@ -197,21 +198,22 @@ namespace SummitRush
                     }
                     if (Input.GetKeyDown(KeyCode.LeftArrow) || Input.GetKeyDown(KeyCode.A)) LoadCourse((_courseIndex + 2) % 3);
                     if (Input.GetKeyDown(KeyCode.RightArrow) || Input.GetKeyDown(KeyCode.D)) LoadCourse((_courseIndex + 1) % 3);
-                    if (confirm || Input.GetKeyDown(KeyCode.Space)) StartRace();
-                    else if (back) Application.Quit();
+                    ChooseRunWithPad();
+                    if (confirm || PadDown(PadA) || Input.GetKeyDown(KeyCode.Space)) StartRace();
+                    else if (back || PadDown(PadView)) Application.Quit();
                     break;
                 case State.Paused:
-                    if (back || confirm) Resume();
-                    else if (Input.GetKeyDown(KeyCode.R)) { Resume(); StartRace(); }
-                    else if (Input.GetKeyDown(KeyCode.Q)) { Resume(); ToTitle(); }
+                    if (back || confirm || PadDown(PadA) || PadDown(PadB)) Resume();
+                    else if (Input.GetKeyDown(KeyCode.R) || PadDown(PadX)) { Resume(); StartRace(); }
+                    else if (Input.GetKeyDown(KeyCode.Q) || PadDown(PadY)) { Resume(); ToTitle(); }
                     break;
                 case State.Finished:
                     if (_finishedFor < 0.8f) break;
-                    if (Input.GetKeyDown(KeyCode.R)) StartRace();
-                    else if (confirm || back) ToTitle();
+                    if (Input.GetKeyDown(KeyCode.R) || PadDown(PadA)) StartRace();
+                    else if (confirm || back || PadDown(PadB)) ToTitle();
                     break;
                 default:
-                    if (back)
+                    if (back || PadDown(PadMenu))
                     {
                         Pause();
                         return;
@@ -224,18 +226,19 @@ namespace SummitRush
 
         private void ReadRacingInput()
         {
-            float steer = Input.GetAxisRaw("Horizontal");
+            float steer = _padTesting ? PadAxis("Horizontal") : Input.GetAxisRaw("Horizontal");
             float vertical = Input.GetAxisRaw("Vertical");
             _input.Steer = Mathf.Abs(steer) < 0.15f ? 0f : Mathf.Clamp(steer, -1f, 1f);
             _input.Tuck = vertical > 0.4f;
             _input.Brake = vertical < -0.4f;
-            if (Input.GetKeyDown(KeyCode.Space) || Input.GetKeyDown(KeyCode.JoystickButton0)) _jumpQueued = true;
+            if (Input.GetKeyDown(KeyCode.Space)) _jumpQueued = true;
+            ReadPad();
             ReadTouch();
         }
 
         private void OnApplicationFocus(bool focused)
         {
-            if (!focused && _state == State.Racing && !SelfTesting) Pause();
+            if (!focused && _state == State.Racing && !SelfTesting && !_padTesting) Pause();
         }
 
         private void Pause()
