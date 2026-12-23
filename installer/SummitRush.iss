@@ -1,7 +1,7 @@
 ; Inno Setup script for the Windows installer (SummitRush-Setup.exe).
 ; Build:  iscc installer\SummitRush.iss
 
-#define AppVersion "1.0.0"
+#define AppVersion "1.0.1"
 
 [Setup]
 AppId={{8C3F1D52-6A47-4E0B-B1C9-27D5A90E4F63}

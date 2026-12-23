@@ -11,7 +11,7 @@ namespace SummitRush
         private bool SelfTesting;
         private string _testFolder;
         private int _errors;
-        private bool _portrait, _expert;
+        private bool _portrait, _expert, _handsOff;   // -handsoff: no buttons pressed at all
 
         private void StartSelfTestIfRequested()
         {
@@ -20,6 +20,7 @@ namespace SummitRush
             if (i < 0 || i + 1 >= args.Length) return;
             SelfTesting = true;
             _expert = System.Array.IndexOf(args, "-expert") >= 0;
+            _handsOff = System.Array.IndexOf(args, "-handsoff") >= 0;
             _testFolder = args[i + 1];
             Directory.CreateDirectory(_testFolder);
             Application.runInBackground = true;

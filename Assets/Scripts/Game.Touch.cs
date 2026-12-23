@@ -9,8 +9,8 @@ namespace SummitRush
 
         private float CanvasScale { get { return Mathf.Min(Screen.width / 1280f, Screen.height / 720f); } }
 
-        private static Rect LeftButton(float w, float h) { return new Rect(24f, h - 184f, 160f, 160f); }
-        private static Rect RightButton(float w, float h) { return new Rect(204f, h - 184f, 160f, 160f); }
+        private static Rect LeftButton(float w, float h) { return new Rect(24f, h - 224f, 200f, 200f); }
+        private static Rect RightButton(float w, float h) { return new Rect(244f, h - 224f, 200f, 200f); }
         private static Rect BrakeButton(float w, float h) { return new Rect(w - 364f, h - 184f, 160f, 160f); }
         private static Rect JumpButton(float w, float h) { return new Rect(w - 184f, h - 184f, 160f, 160f); }
         private static Rect TuckButton(float w, float h) { return new Rect(w - 184f, h - 364f, 160f, 160f); }

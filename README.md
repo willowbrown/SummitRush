@@ -27,8 +27,8 @@ The downloads are unsigned, so Windows SmartScreen may warn: choose **More info*
 | Jump | Space |
 | Pause / restart | Esc / R |
 
-Phones and tablets show buttons for the same actions. Touch play is easier: gates are wider, turning is
-calmer and the medal times are kinder.
+Phones and tablets show buttons for the same actions. Touch play is easier: the skier helps steer towards
+the next gate (the arrows adjust the line), gates are wider, turning is calmer and the medal times are kinder.
 
 Three runs: Bunny Ridge (green), Blue Glacier (blue) and Widow's Chute (black).
 A missed gate adds 2 seconds. Long jumps off the orange-edged kickers take time off (hops with Space do not).

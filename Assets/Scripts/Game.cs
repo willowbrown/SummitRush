@@ -264,13 +264,20 @@ namespace SummitRush
             {
                 float step = Mathf.Min(dt, MaxStep);
                 dt -= step;
-                if (SelfTesting) _input = AutoPilot();
+                if (SelfTesting) _input = _handsOff ? new SkierInput() : AutoPilot();
                 _input.Jump = _jumpQueued;
                 _jumpQueued = false;
 
                 float previousZ = _skier.Position.z;
                 float previousX = _skier.Position.x;
-                _skier.Step(_course, _input, step);
+                SkierInput input = _input;
+                // Touch play: the skier helps aim at the next gate, and the arrows nudge that line.
+                if (_skier.Easy)
+                {
+                    float help = AutoPilot().Steer;
+                    input.Steer = input.Steer == 0f ? help * 0.8f : Mathf.Lerp(help, input.Steer, 0.7f);
+                }
+                _skier.Step(_course, input, step);
                 _clock += step;
                 _topSpeed = Mathf.Max(_topSpeed, _skier.Speed);
 
@@ -322,7 +329,14 @@ namespace SummitRush
             {
                 float step = Mathf.Min(dt, MaxStep);
                 dt -= step;
-                _skier.Step(_course, _input, step);
+                SkierInput input = _input;
+                // Touch play: the skier helps aim at the next gate, and the arrows nudge that line.
+                if (_skier.Easy)
+                {
+                    float help = AutoPilot().Steer;
+                    input.Steer = input.Steer == 0f ? help * 0.8f : Mathf.Lerp(help, input.Steer, 0.7f);
+                }
+                _skier.Step(_course, input, step);
             }
         }
 
