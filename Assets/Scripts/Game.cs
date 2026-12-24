@@ -81,6 +81,7 @@ namespace SummitRush
             LoadCourse(0);
             StartSelfTestIfRequested();
             StartPadTestIfRequested();
+            LoadBinds();
         }
 
         // Phones have far less graphics power: fewer pixels, shorter shadows, nearer trees.
@@ -141,7 +142,11 @@ namespace SummitRush
         private void Update()
         {
             float dt = Time.deltaTime;
-            if (!SelfTesting) HandleKeys();
+            if (!SelfTesting)
+            {
+                HandleKeys();
+                RememberTriggers();
+            }
 
             switch (_state)
             {
@@ -192,6 +197,8 @@ namespace SummitRush
             switch (_state)
             {
                 case State.Title:
+                    if (_padSetup) { HandlePadSetup(); break; }
+                    if (!_touchUi && (PadDown(PadY) || Input.GetKeyDown(KeyCode.C))) { OpenPadSetup(); break; }
                     for (int i = 0; i < CourseSpec.All.Length; i++)
                     {
                         if (Input.GetKeyDown(KeyCode.Alpha1 + i) || Input.GetKeyDown(KeyCode.Keypad1 + i)) LoadCourse(i);
@@ -203,7 +210,7 @@ namespace SummitRush
                     else if (back || PadDown(PadView)) Application.Quit();
                     break;
                 case State.Paused:
-                    if (back || confirm || PadDown(PadA) || PadDown(PadB)) Resume();
+                    if (back || confirm || PadDown(PadA) || PadDown(PadB) || Pressed(_binds[ActPause])) Resume();
                     else if (Input.GetKeyDown(KeyCode.R) || PadDown(PadX)) { Resume(); StartRace(); }
                     else if (Input.GetKeyDown(KeyCode.Q) || PadDown(PadY)) { Resume(); ToTitle(); }
                     break;
@@ -213,7 +220,7 @@ namespace SummitRush
                     else if (confirm || back || PadDown(PadB)) ToTitle();
                     break;
                 default:
-                    if (back || PadDown(PadMenu))
+                    if (back || Pressed(_binds[ActPause]))
                     {
                         Pause();
                         return;

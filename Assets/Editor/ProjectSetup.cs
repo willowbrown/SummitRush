@@ -26,7 +26,7 @@ namespace SummitRush.EditorTools
             EditorBuildSettings.scenes = new[] { new EditorBuildSettingsScene(ScenePath, true) };
 
             PlayerSettings.companyName = "WilBrown Creative";
-            PlayerSettings.bundleVersion = "1.0.2";
+            PlayerSettings.bundleVersion = "1.0.3";
             PlayerSettings.productName = "Summit Rush";
             PlayerSettings.colorSpace = ColorSpace.Linear;
             PlayerSettings.fullScreenMode = FullScreenMode.FullScreenWindow;
@@ -67,7 +67,7 @@ namespace SummitRush.EditorTools
             PlayerSettings.SetScriptingBackend(android, ScriptingImplementation.IL2CPP);
             PlayerSettings.Android.targetArchitectures = AndroidArchitecture.ARM64;
             PlayerSettings.Android.minSdkVersion = AndroidSdkVersions.AndroidApiLevel26;
-            PlayerSettings.Android.bundleVersionCode = 3;
+            PlayerSettings.Android.bundleVersionCode = 4;
             PlayerSettings.Android.renderOutsideSafeArea = false;
             // Landscape, either way up.
             PlayerSettings.defaultInterfaceOrientation = UIOrientation.AutoRotation;

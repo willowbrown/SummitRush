@@ -18,7 +18,10 @@ namespace SummitRush
 
             switch (_state)
             {
-                case State.Title: DrawTitle(w, h); break;
+                case State.Title:
+                    if (_padSetup) DrawPadSetup(w, h);
+                    else DrawTitle(w, h);
+                    break;
                 case State.Finished: DrawResults(w, h); break;
                 default:
                     DrawRace(w, h);
@@ -69,9 +72,14 @@ namespace SummitRush
                 if (Tap(new Rect(w / 2 - 170, h - 82, 340, 68), "RACE")) StartRace();
                 return;
             }
+            var setup = new Rect(w - 340, 20, 320, 46);
+            Panel(setup);
+            Text(setup.center.x, setup.y + 9, "Controller setup  (C / Y)", 20, Color.white);
+            if (GUI.Button(setup, GUIContent.none, GUIStyle.none)) OpenPadSetup();
             Panel(new Rect(w / 2 - 560, h - 112, 1120, 92));
             Text(w / 2, h - 104, "Choose a run with 1-3, arrows or the D-pad. Enter, Space or A to race", 24, Color.white);
-            Text(w / 2, h - 66, "A/D steer   W tuck   S brake   Space jump   Esc pause     |     Xbox: stick steer   RT tuck   LT brake   A jump   Menu pause", 17, new Color(0.8f, 0.88f, 1f));
+            Text(w / 2, h - 66, "A/D steer   W tuck   S brake   Space jump   Esc pause     |     Xbox: stick steer   " + PadName(_binds[ActTuck]) + " tuck   " +
+                PadName(_binds[ActBrake]) + " brake   " + PadName(_binds[ActJump]) + " jump   " + PadName(_binds[ActPause]) + " pause", 17, new Color(0.8f, 0.88f, 1f));
         }
 
         private void DrawRace(float w, float h)

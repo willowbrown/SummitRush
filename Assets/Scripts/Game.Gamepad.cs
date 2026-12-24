@@ -44,14 +44,14 @@ namespace SummitRush
             if (step != 0) LoadCourse((_courseIndex + step + count) % count);
         }
 
-        /// <summary>Stick or D-pad steers; right trigger tucks and left trigger brakes.</summary>
+        /// <summary>Stick or D-pad steers; the other buttons are whatever the setup page says.</summary>
         private void ReadPad()
         {
             float x = PadAxis("PadDX"), y = PadAxis("PadDY");
             if (Mathf.Abs(x) > 0.5f) _input.Steer = Mathf.Sign(x);
-            if (y > 0.5f || PadAxis("PadRT") > 0.3f) _input.Tuck = true;
-            if (y < -0.5f || PadAxis("PadLT") > 0.3f) _input.Brake = true;
-            if (PadDown(PadA)) _jumpQueued = true;
+            if (y > 0.5f || Held(_binds[ActTuck])) _input.Tuck = true;
+            if (y < -0.5f || Held(_binds[ActBrake])) _input.Brake = true;
+            if (Pressed(_binds[ActJump])) _jumpQueued = true;
         }
 
         // "SummitRush.exe -padtest <folder>" presses pretend controller buttons and writes what happened.
@@ -145,6 +145,43 @@ namespace SummitRush
             yield return new WaitForSeconds(1f);
             yield return Press(PadB);
             check("B goes to the title from the results", _state == State.Title);
+
+            yield return Press(PadY);
+            check("Y opens controller setup", _padSetup);
+            _fakeAxes["PadRT"] = 1f; _fakeAxes["B2"] = 1f; _fakeAxes["Horizontal"] = 0.8f;
+            yield return null;
+            ScreenCapture.CaptureScreenshot(Path.Combine(Path.GetDirectoryName(report), "setup.png"));
+            yield return new WaitForSeconds(0.5f);
+            yield return Push(null, 0f);
+            yield return Push("PadDY", -1f);
+            yield return Push(null, 0f);
+            check("D-pad down selects Jump", _setupRow == 1);
+            yield return Press(PadA);
+            check("A waits for a new button", _capturing == ActJump);
+            yield return Press(PadX);
+            check("X is now jump", _binds[ActJump] == PadX && _capturing < 0);
+            yield return Press(PadA);
+            yield return Push("PadRT", 1f);
+            yield return Push(null, 0f);
+            check("giving jump the right trigger swaps tuck to X", _binds[ActJump] == PadRT && _binds[ActTuck] == PadX);
+            _fakeAxes["B1"] = 1f;
+            yield return new WaitForSeconds(1.3f);
+            yield return Push(null, 0f);
+            check("holding B goes back", !_padSetup && _state == State.Title);
+            yield return Press(PadA);
+            yield return new WaitForSeconds(3.3f);
+            yield return Push("B2", 1f);
+            check("the new tuck button tucks", _input.Tuck);
+            yield return Push("PadRT", 1f);
+            yield return new WaitForSeconds(0.1f);
+            check("the new jump trigger jumps", _skier.Airborne);
+            yield return Push(null, 0f);
+            yield return Press(PadMenu);
+            yield return Press(PadY);
+            yield return Press(PadY);
+            _setupRow = 5;
+            yield return Press(PadA);
+            check("reset puts the defaults back", _binds[ActJump] == PadA && _binds[ActTuck] == PadRT);
 
             lines.Add("failed=" + failed);
             File.WriteAllLines(report, lines.ToArray());

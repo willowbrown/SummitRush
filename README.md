@@ -39,7 +39,13 @@ The downloads are unsigned, so Windows SmartScreen may warn: choose **More info*
 | Pause | Menu |
 | While paused | A or B resume, X restart, Y title screen |
 | Results | A race again, B or Menu title screen |
+| Controller setup | Y on the title screen (or C on the keyboard) |
 | Quit (title screen) | View |
+
+**Controller setup:** press Y on the title screen (C on the keyboard, or click Controller setup at the top right).
+The page lights up each button, trigger and the left stick as you use them, and lets you change jump, tuck, brake
+and pause. Picking a button that is already used swaps the two. Your choices are saved, Reset to defaults puts them
+back, and holding B (or Esc) leaves the page. The table above shows the default buttons.
 
 Phones and tablets show buttons for the same actions. Touch play is easier: the skier helps steer towards
 the next gate (the arrows adjust the line), gates are wider, turning is calmer and the medal times are kinder.
